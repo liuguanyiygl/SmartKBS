@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星海档案馆｜互动故事</title>
+<style>
+:root{--bg:#080d1c;--panel:#111a30;--line:#293653;--text:#edf3ff;--muted:#a8b5d1;--cyan:#8de7ff;--gold:#ffd58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 10%,#263c68 0,transparent 38%),radial-gradient(ellipse at 10% 80%,#18264a 0,transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:28px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{letter-spacing:.18em;font-size:12px;color:var(--cyan)}.tag{border:1px solid #405174;border-radius:999px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin:20px 0 28px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.2em}.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);line-height:1.8;max-width:580px}.scene{height:270px;border:1px solid #405174;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(160deg,#172b50,#0b1226 65%);box-shadow:0 25px 80px #0008}.moon{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,#eacb91 45%,#8d91b5 75%);right:18%;top:35px;box-shadow:0 0 55px #d7d8ff88}.mount{position:absolute;bottom:-35px;width:120%;height:150px;left:-10%;background:#101a34;clip-path:polygon(0 80%,18% 25%,31% 65%,49% 5%,68% 68%,82% 30%,100% 78%,100% 100%,0 100%)}.mount.two{background:#1b2b4b;bottom:-65px;transform:scaleX(-1);opacity:.9}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#9ee8ff 1px,transparent 1.5px);background-size:53px 53px,87px 87px;background-position:0 0,22px 17px;opacity:.55}
+.card{background:linear-gradient(150deg,#121e37ed,#0d1529ed);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 60px #0005}.chapter{color:var(--cyan);font-size:12px;letter-spacing:.14em}.story-title{font-size:25px;margin:10px 0}.story{font-size:16px;line-height:2;color:#d9e4fa;white-space:pre-line;min-height:112px}.choices{display:grid;gap:12px;margin-top:20px}.choice{width:100%;text-align:left;border:1px solid #3a4c70;background:#172541;color:var(--text);padding:15px 17px;border-radius:13px;font-size:15px;cursor:pointer;transition:.2s}.choice:hover{border-color:var(--cyan);transform:translateY(-2px);background:#1b3155}.choice small{display:block;color:var(--muted);margin-top:5px}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;color:var(--muted);font-size:12px}.btn{border:1px solid #50658d;background:transparent;color:var(--text);border-radius:999px;padding:9px 14px;cursor:pointer}.btn:hover{border-color:var(--cyan)}.progress{height:4px;background:#24314c;border-radius:99px;overflow:hidden;margin-top:18px}.bar{height:100%;width:20%;background:linear-gradient(90deg,#72cfff,#c4a7ff);transition:width .3s}.ending{color:var(--gold);font-weight:600}.foot{text-align:center;color:#71809e;font-size:12px;margin-top:24px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.scene{height:190px}.card{padding:19px}.top{align-items:flex-start;flex-direction:column}.story{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">INTERACTIVE STORY · AI CREATOR LAB</div><div class="tag">示范作品 · 可自由改编</div></div>
+  <section class="hero">
+    <div><div class="eyebrow">一场由你决定结局的冒险</div><h1>星海档案馆</h1><p>午夜，沉睡百年的档案馆突然亮起。传说，馆中收藏着一段被遗忘的星球记忆。你收到一封没有署名的邀请函——现在，故事由你的选择继续。</p></div>
+    <div class="scene" aria-label="月亮、星空与群山的故事场景"><div class="stars"></div><div class="moon"></div><div class="mount"></div><div class="mount two"></div></div>
+  </section>
+  <main class="card">
+    <div class="chapter" id="chapter">序章 · 午夜来信</div>
+    <h2 class="story-title" id="title">门前的两道光</h2>
+    <div class="story" id="story">你来到档案馆门口。巨大的铜门紧闭，门缝里透出两种颜色的光：一道像清晨一样温暖，另一道像深海一样幽蓝。\n门上浮现一行字：只有真正的探索者，才能带走星星的记忆。</div>
+    <div class="choices" id="choices">
+      <button class="choice" onclick="choose('warm')">推开金色的门光<small>也许里面藏着一段温暖的记忆。</small></button>
+      <button class="choice" onclick="choose('blue')">沿着蓝色光芒寻找入口<small>也许那里通往档案馆更深处。</small></button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="bottom"><span id="step">故事进度：1 / 4</span><button class="btn" onclick="restart()">↻ 重新开始</button></div>
+  </main>
+  <div class="foot">课堂创作示例：学生可以改写故事、增加选项、设计场景与不同结局。</div>
+</div>
+<script>
+const scenes={
+ warm:{chapter:"第一章 · 回声大厅",title:"一盏没有影子的灯",story:"金色光芒带你走进大厅。中央悬着一盏古老的灯，灯下没有影子，只有一张泛黄的照片。照片里，一位孩子站在陌生星球的海边。背面写着：‘如果你记得海的声音，就能找到回家的路。’",choices:[["仔细查看照片背后的字","也许线索藏在文字里。","clue"],["触碰大厅中央的灯","也许灯会回应你的好奇。","light"]]},
+ blue:{chapter:"第一章 · 蓝色回廊",title:"会呼吸的星图",story:"你沿着蓝光走进回廊。墙壁像水面一样泛起波纹，一张星图缓缓展开。地图上有三个闪烁的坐标，其中一个正在不断变亮。",choices:[["前往最亮的坐标","跟随最明显的线索。","bright"],["记录三个坐标再比较","先观察，再做决定。","map"]]},
+ clue:{chapter:"第二章 · 记忆之门",title:"海的声音",story:"你读出照片上的文字，地板随之亮起。远处传来潮汐声，一扇门缓缓打开。门后不是房间，而是一片安静的星海。你意识到：这座档案馆保存的不是物品，而是人们珍惜的记忆。",choices:[["把这段记忆分享给星海","让更多人记得这片海。","share"],["把照片带去寻找它的主人","故事也许还没有结束。","owner"]]},
+ light:{chapter:"第二章 · 灯中世界",title:"微小的星球",story:"灯光变成一颗悬浮的小星球。星球上有一座城市，所有窗户都亮着。一个声音问你：‘如果一段记忆无人讲述，它还存在吗？’",choices:[["讲述照片里的故事","记忆因分享而延续。","share"],["把问题写进档案","留下问题，也是一种答案。","record"]]},
+ bright:{chapter:"第二章 · 坐标尽头",title:"星球的回信",story:"你抵达最亮的坐标，发现那里有一座透明的观测站。桌上放着一封信：‘谢谢你来寻找。真正的宝藏，是你愿意为未知迈出一步。’",choices:[["打开观测站的穹顶","让星光照进来。","open"],["把信带回档案馆","让这段旅程成为新的档案。","record"]]},
+ map:{chapter:"第二章 · 三点连线",title:"隐藏的图案",story:"你把三个坐标连在一起，星图竟然变成一只展翅的鸟。它飞向档案馆最高的塔楼，那里有一扇从未开启的窗。",choices:[["跟随星鸟前往塔楼","看看窗外有什么。","open"],["把星图画下来","先保存发现，再继续探索。","record"]]},
+ share:{chapter:"终章 · 记忆被看见",title:"星海亮了起来",story:"当你讲述这段记忆，档案馆里一盏又一盏灯亮起。每一盏灯都代表一个被分享的故事。星海回应你：‘记忆不会因为时间而消失，只要有人愿意讲述。’\n\n你成为了星海档案馆的新记录员。",ending:true},
+ owner:{chapter:"终章 · 寻找故事的人",title:"照片背后的名字",story:"你把照片交给档案馆管理员。她认出了照片里的海岸——那是她小时候生活过的地方。她微笑着说：‘谢谢你，让我重新想起它。’\n\n你发现，最珍贵的线索有时来自人与人之间。",ending:true},
+ record:{chapter:"终章 · 新的档案",title:"探索者的第一页",story:"你把旅程中的发现认真记录下来。档案馆为你打开一间空白展厅，门牌上写着你的名字。这里将收藏你未来创造的故事。\n\n你成为了星海档案馆的新作者。",ending:true},
+ open:{chapter:"终章 · 窗外的世界",title:"下一段旅程",story:"你推开塔楼的窗。窗外不是熟悉的夜空，而是一片正在诞生的新星系。远处有新的光点闪烁，像是在邀请你继续探索。\n\n故事暂时结束，但你的世界才刚刚开始。",ending:true}
+}};
+let current=null,step=1;
+function choose(key){current=scenes[key];step++;render()}
+function render(){document.getElementById("chapter").textContent=current.chapter;document.getElementById("title").textContent=current.title;document.getElementById("story").textContent=current.story;const box=document.getElementById("choices");box.innerHTML="";
+if(current.ending){const msg=document.createElement("div");msg.className="ending";msg.textContent="✦ 故事结局已解锁";box.appendChild(msg);const b=document.createElement("button");b.className="choice";b.textContent="再探索一次";b.onclick=restart;box.appendChild(b)}else{current.choices.forEach(([label,desc,key])=>{const b=document.createElement("button");b.className="choice";b.innerHTML=label+"<small>"+desc+"</small>";b.onclick=()=>choose(key);box.appendChild(b)})}
+document.getElementById("step").textContent="故事进度："+Math.min(step,4)+" / 4";document.getElementById("bar").style.width=(Math.min(step,4)/4*100)+"%"}
+function restart(){current=null;step=1;document.getElementById("chapter").textContent="序章 · 午夜来信";document.getElementById("title").textContent="门前的两道光";document.getElementById("story").textContent="你来到档案馆门口。巨大的铜门紧闭，门缝里透出两种颜色的光：一道像清晨一样温暖，另一道像深海一样幽蓝。\n门上浮现一行字：只有真正的探索者，才能带走星星的记忆。";document.getElementById("choices").innerHTML='<button class="choice" onclick="choose(\'warm\')">推开金色的门光<small>也许里面藏着一段温暖的记忆。</small></button><button class="choice" onclick="choose(\'blue\')">沿着蓝色光芒寻找入口<small>也许那里通往档案馆更深处。</small></button>';document.getElementById("step").textContent="故事进度：1 / 4";document.getElementById("bar").style.width="25%"}
+</script>
+</body>
+</html>
